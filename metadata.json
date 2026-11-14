@@ -1,0 +1,6 @@
+{
+  "name": "Shared AI Capability Hub",
+  "description": "Standalone, API-first Shared AI Capability Hub for skills, repositories, model connections, execution adapters, and workflow orchestration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

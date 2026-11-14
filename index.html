@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi" class="bg-slate-950 text-slate-100 overflow-x-hidden">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Defensive patch: Ensure window.fetch has a setter so extension interceptors don't throw TypeError
+      (function() {
+        try {
+          var originalFetch = window.fetch;
+          var currentFetch = typeof originalFetch === 'function' ? originalFetch.bind(window) : originalFetch;
+          Object.defineProperty(window, 'fetch', {
+            configurable: true,
+            enumerable: true,
+            get: function() {
+              return currentFetch;
+            },
+            set: function(val) {
+              currentFetch = val;
+            }
+          });
+        } catch (_) {}
+
+        // Filter out third-party chrome-extension injected errors from crashing the app
+        window.addEventListener('error', function(e) {
+          if ((e.filename && e.filename.indexOf('chrome-extension://') !== -1) ||
+              (e.message && e.message.indexOf('Cannot set property fetch') !== -1)) {
+            e.preventDefault && e.preventDefault();
+            e.stopImmediatePropagation && e.stopImmediatePropagation();
+            return true;
+          }
+        }, true);
+      })();
+    </script>
+    <title>Shared AI Capability Hub - Nền tảng Năng lực AI Dùng chung</title>
+    <meta name="description" content="Nền tảng hạ tầng AI độc lập, API-first cho Kỹ năng, Git Repositories, Bộ điều phối quy trình và Adapter thực thi an toàn." />
+    <meta property="og:title" content="Shared AI Capability Hub - Nền tảng Năng lực AI Dùng chung" />
+    <meta property="og:description" content="Nền tảng hạ tầng AI độc lập, API-first cho Kỹ năng, Git Repositories, Bộ điều phối quy trình và Adapter thực thi an toàn." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-slate-950 text-slate-100 min-h-screen overflow-x-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
